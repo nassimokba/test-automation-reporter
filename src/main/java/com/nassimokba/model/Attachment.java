@@ -1,6 +1,6 @@
-package com.nassimokba.report.model;
+package com.nassimokba.model;
 
-import com.nassimokba.report.MimeType;
+import com.nassimokba.MimeType;
 import lombok.Builder;
 import lombok.Getter;
 

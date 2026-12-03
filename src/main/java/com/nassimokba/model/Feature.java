@@ -1,4 +1,4 @@
-package com.nassimokba.report.model;
+package com.nassimokba.model;
 
 import lombok.Builder;
 import lombok.Getter;

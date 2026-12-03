@@ -1,26 +1,25 @@
-package com.nassimokba.report;
+package com.nassimokba;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
-import com.nassimokba.report.model.Attachment;
-import com.nassimokba.report.model.ReportConfig;
-import com.nassimokba.report.model.Scenario;
-import com.nassimokba.report.model.StepScenario;
-import com.nassimokba.utils.LoggerUtils;
-import org.slf4j.Logger;
+import com.nassimokba.model.Attachment;
+import com.nassimokba.model.ReportConfig;
+import com.nassimokba.model.Scenario;
+import com.nassimokba.model.StepScenario;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Path;
 import java.util.*;
 
+@Slf4j
 @Component
 public class ExtentReporter implements IReporter {
 
     private final Map<String, ExtentTest> features = new HashMap<>();
-    private Logger logger = LoggerUtils.getLogger(ExtentReporter.class);
     private ExtentReports extent;
     private ReportConfig reportConfig;
 
@@ -65,7 +64,7 @@ public class ExtentReporter implements IReporter {
             attachmentList = scenario.getAttachmentByType(MimeType.TEXT_PLAIN);
             node.info(createAttachmentBlock(attachmentList));
         }
-        logger.info("createScenario {}", scenario.getId());
+        log.info("createScenario {}", scenario.getId());
     }
 
     @Override

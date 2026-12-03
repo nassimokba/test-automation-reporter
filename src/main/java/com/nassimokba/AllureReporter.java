@@ -1,10 +1,9 @@
-package com.nassimokba.report;
+package com.nassimokba;
 
-import com.nassimokba.report.model.Attachment;
-import com.nassimokba.report.model.ReportConfig;
-import com.nassimokba.report.model.Scenario;
-import com.nassimokba.report.model.StepScenario;
-import com.nassimokba.utils.LoggerUtils;
+import com.nassimokba.model.Attachment;
+import com.nassimokba.model.ReportConfig;
+import com.nassimokba.model.Scenario;
+import com.nassimokba.model.StepScenario;
 import com.nassimokba.utils.OSUtils;
 import io.qameta.allure.AllureExternalKey;
 import io.qameta.allure.AllureLifecycle;
@@ -15,7 +14,7 @@ import io.qameta.allure.model.StatusDetails;
 import io.qameta.allure.model.StepResult;
 import io.qameta.allure.model.TestResult;
 import io.qameta.allure.util.ResultsUtils;
-import org.slf4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayInputStream;
@@ -25,10 +24,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Component
 public class AllureReporter implements IReporter {
 
-    private Logger logger = LoggerUtils.getLogger(AllureReporter.class);
     private AllureLifecycle allureReport;
     private AllureExternalKey key;
     private ReportConfig reportConfig;
@@ -101,7 +100,7 @@ public class AllureReporter implements IReporter {
 
         String path = reportPath.toString().replace('\\', '/');
         String openCommand = String.format(".node/node_modules/.bin/allure open \"%s\"", path);
-        logger.info("To open the report, run this command in your terminal: {}", openCommand);
+        log.info("To open the report, run this command in your terminal: {}", openCommand);
     }
 
     private void addAttachements(Scenario scenario) {
@@ -139,10 +138,10 @@ public class AllureReporter implements IReporter {
                     .inheritIO()
                     .start();
             if (process.waitFor() != 0) {
-                logger.error("Cannot generate report in {}", reportPath);
+                log.error("Cannot generate report in {}", reportPath);
             }
         } catch (IOException e) {
-            logger.warn("Allure 3 CLI not found. Is Node.js installed and `npm install` done?");
+            log.warn("Allure 3 CLI not found. Is Node.js installed and `npm install` done?");
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }

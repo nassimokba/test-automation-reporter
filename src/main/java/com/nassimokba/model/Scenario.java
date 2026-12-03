@@ -1,8 +1,6 @@
-package com.nassimokba.report.model;
+package com.nassimokba.model;
 
-import com.nassimokba.report.MimeType;
-import com.nassimokba.webdriver.bidi.ConsoleError;
-import com.nassimokba.webdriver.bidi.NetworkError;
+import com.nassimokba.MimeType;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -32,8 +30,8 @@ public class Scenario {
     private String status;
     private String errorMessage;
     private byte[] screenshot;
-    private ConsoleError consoleError;
-    private NetworkError networkError;
+    private List<String> consoleError;
+    private List<String> networkError;
     private List<Attachment> attachments;
 
     public void addStep(StepScenario step) {
@@ -62,16 +60,16 @@ public class Scenario {
         attachments.add(attachment);
     }
 
-    public void addConsoleError(ConsoleError consoleError) {
-        this.consoleError = consoleError;
+    public void addConsoleError(String consoleError) {
+        this.consoleError.add(consoleError);
     }
 
     public boolean hasSteps() {
         return !stepList.isEmpty();
     }
 
-    public void addNetworkError(NetworkError networkError) {
-        this.networkError = networkError;
+    public void addNetworkError(String networkError) {
+        this.networkError.add(networkError);
     }
 
     public List<Attachment> getAttachmentByType(MimeType type) {

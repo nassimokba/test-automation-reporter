@@ -1,7 +1,7 @@
-package com.nassimokba.report;
+package com.nassimokba;
 
-import com.nassimokba.report.model.ReportConfig;
-import com.nassimokba.report.model.Scenario;
+import com.nassimokba.model.ReportConfig;
+import com.nassimokba.model.Scenario;
 
 import java.nio.file.Path;
 
