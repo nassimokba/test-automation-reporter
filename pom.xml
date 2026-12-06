@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.nassimokba</groupId>
     <artifactId>test-automation-reporter</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>test-automation-reporter</name>
     <description>Reporting library for test automation projects built with Allure, Extent and Spring.</description>
     <url>https://github.com/nassimokba/test-automation-reporter/blob/develop/README.md</url>
