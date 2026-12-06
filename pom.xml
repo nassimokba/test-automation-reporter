@@ -28,9 +28,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/nassimokba/selenium-core.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com:nassimokba/selenium-core.git</developerConnection>
-        <url>https://github.com/nassimokba/selenium-core/tree/main</url>
+        <connection>scm:git:git://github.com/nassimokba/test-automation-reporter.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com:nassimokba/test-automation-reporter.git</developerConnection>
+        <url>https://github.com/nassimokba/test-automation-reporter/tree/main</url>
         <tag>HEAD</tag>
     </scm>
 
