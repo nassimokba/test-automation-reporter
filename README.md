@@ -1,7 +1,5 @@
 # test-automation-reporter
 
-> 🚧 Work in progress — actively being built and documented.
-
 Reporting library for test automation projects built with Allure, Extent and Spring.
 
 ## Tech stack
@@ -12,8 +10,14 @@ Reporting library for test automation projects built with Allure, Extent and Spr
 
 ## Usage 
 
-> 🚧 Work in progress — actively being built and documented.
-
+To use this library in your project, add the dependecy to your `pom.xml` file: 
+```bash
+  <dependency>
+    <groupId>com.nassimokba</groupId>
+    <artifactId>test-automation-reporter</artifactId>
+    <version>1.0-RELEASE</version>
+  </dependency>
+```
 ## Author
 
 **Nassim Oufighou Okba** — [LinkedIn](https://linkedin.com/in/nassim-oufighou)
