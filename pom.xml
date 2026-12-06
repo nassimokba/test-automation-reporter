@@ -9,6 +9,7 @@
     <name>test-automation-reporter</name>
     <description>Reporting library for test automation projects built with Allure, Extent and Spring.</description>
     <url>https://github.com/nassimokba/test-automation-reporter/blob/develop/README.md</url>
+
     <licenses>
         <license>
             <name>The MIT License</name>
