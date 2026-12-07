@@ -1,5 +1,5 @@
 # test-automation-reporter
-![Maven Central](https://img.shields.io/maven-metadata/v.svg?metadataUrl=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fcom%2Fnassimokba%2Ftest-automation-reporter%2Fmaven-metadata.xml&label=test-automation-reporter)
+[![Maven Central](https://img.shields.io/maven-metadata/v.svg?metadataUrl=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fcom%2Fnassimokba%2Ftest-automation-reporter%2Fmaven-metadata.xml&label=test-automation-reporter)](https://central.sonatype.com/artifact/com.nassimokba/test-automation-reporter/1.0.1)
 
 Reporting library for test automation projects built with Allure, Extent and Spring.
 
