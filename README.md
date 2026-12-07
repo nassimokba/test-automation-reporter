@@ -1,4 +1,5 @@
 # test-automation-reporter
+![Maven Central](https://img.shields.io/maven-metadata/v.svg?metadataUrl=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fcom%2Fnassimokba%2Ftest-automation-reporter%2Fmaven-metadata.xml&label=test-automation-reporter)
 
 Reporting library for test automation projects built with Allure, Extent and Spring.
 
@@ -15,7 +16,7 @@ To use this library in your project, add the dependecy to your `pom.xml` file:
   <dependency>
     <groupId>com.nassimokba</groupId>
     <artifactId>test-automation-reporter</artifactId>
-    <version>1.0</version>
+    <version>1.0.1</version>
   </dependency>
 ```
 *Note: `1.0-RELEASE` version is deprecated. Use `1.0` instead.*
