@@ -6,7 +6,6 @@ import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.nassimokba.model.Attachment;
-import com.nassimokba.model.ReportConfig;
 import com.nassimokba.model.Scenario;
 import com.nassimokba.model.StepScenario;
 import lombok.extern.slf4j.Slf4j;
@@ -38,12 +37,13 @@ public class ExtentReporter implements IReporter {
         this.reportConfig = reportConfig;
         String path = Path.of(reportConfig.getReportPath().toString(), String.format("%s.html", reportConfig.getReportName())).toString();
         ExtentSparkReporter extentSparkReporter = new ExtentSparkReporter(path);
-        extentSparkReporter.config().setDocumentTitle("Cucumber Test Report");
-        extentSparkReporter.config().setReportName("Selenium Test Automation Report");
+        extentSparkReporter.config().setDocumentTitle(reportConfig.getReportName());
+        extentSparkReporter.config().setReportName(reportConfig.getReportName());
         extentSparkReporter.config().setCss(addCustomCss());
 
         extent = new ExtentReports();
         extent.attachReporter(extentSparkReporter);
+        addEnvironmentInfo(reportConfig.getEnvironmentInfo());
     }
 
     @Override
@@ -84,6 +84,14 @@ public class ExtentReporter implements IReporter {
     @Override
     public boolean isReportCreated() {
         return extent != null;
+    }
+
+    @Override
+    public void addEnvironmentInfo(Map<String, String> environmentInfo) {
+        for (Map.Entry<String, String> info : environmentInfo.entrySet()) {
+            if (isUrl(info.getValue())) extent.setSystemInfo(toBold(info.getKey()), toLink(info.getValue()));
+            else extent.setSystemInfo(toBold(info.getKey()), info.getValue());
+        }
     }
 
     private ExtentTest getOrCreateFeature(String featureName) {
@@ -129,5 +137,17 @@ public class ExtentReporter implements IReporter {
         html.append("</ol>");
 
         return html.toString();
+    }
+
+    private boolean isUrl(String value) {
+        return value != null && (value.startsWith("http://") || value.startsWith("https://"));
+    }
+
+    private String toLink(String url) {
+        return String.format("<a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a>", url, url);
+    }
+
+    private String toBold(String text) {
+        return String.format("<b>%s</b>", text);
     }
 }
